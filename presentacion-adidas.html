@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Adidas Colombia · Preventa 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   MANDATORY VIEWPORT BASE — every slide = exactly 100vh
+   ============================================================ */
+html, body { height: 100%; overflow-x: hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    scroll-snap-align: start;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+:root {
+    /* Industrial Adidas palette */
+    --bg:      #080808;
+    --srf:     #111114;
+    --srf2:    #18181c;
+    --lime:    #C5F500;       /* Adidas lime */
+    --amber:   #F5A700;
+    --red:     #FF3200;
+    --ink:     #EDEDE8;
+    --ink-dim: #585858;
+    --border:  #202024;
+
+    /* Responsive sizing */
+    --pad:   clamp(2rem, 5vw, 5rem);
+    --vgap:  clamp(0.5rem, 1.5vh, 1.2rem);
+    --hgap:  clamp(1rem, 3vw, 2.5rem);
+
+    --ts:  clamp(1.8rem, 5.5vw, 4.2rem);   /* title */
+    --h2s: clamp(1.2rem, 3vw, 2rem);        /* h2 */
+    --h3s: clamp(1rem, 2vw, 1.4rem);        /* h3 */
+    --bs:  clamp(0.78rem, 1.25vw, 1rem);    /* body */
+    --ss:  clamp(0.68rem, 0.95vw, 0.82rem); /* small */
+}
+
+@media (max-height:700px) { :root { --pad: clamp(1rem,3vw,2.5rem); --ts: clamp(1.5rem,4.5vw,3rem); } }
+@media (max-height:600px) { :root { --pad: clamp(0.8rem,2.5vw,1.8rem); --ts: clamp(1.2rem,4vw,2.2rem); --bs: clamp(0.7rem,1.1vw,0.9rem); } }
+@media (max-width:600px)  { :root { --ts: clamp(1.6rem,7vw,3rem); } .cols { flex-direction:column!important; } }
+@media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { animation-duration:0.01ms!important; transition-duration:0.2s!important; }
+    html { scroll-behavior: auto; }
+}
+
+/* ============================================================
+   GLOBAL ELEMENTS
+   ============================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Barlow', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Industrial titles — all-caps condensed */
+h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+     font-size: var(--ts); text-transform: uppercase; line-height: 0.92;
+     letter-spacing: 0.01em; }
+h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+     font-size: var(--h2s); text-transform: uppercase; line-height: 1;
+     letter-spacing: 0.02em; }
+h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+     font-size: var(--h3s); text-transform: uppercase; line-height: 1.1; }
+p  { font-size: var(--bs); line-height: 1.55; color: var(--ink-dim); }
+strong { color: var(--ink); font-weight: 500; }
+small  { font-size: var(--ss); color: var(--ink-dim); }
+.mono  { font-family: 'IBM Plex Mono', monospace; }
+
+/* Accent word in title */
+.acc { color: var(--lime); }
+
+/* Horizontal rule divider */
+.rule {
+    width: 100%; height: 1px;
+    background: var(--border);
+    margin: var(--vgap) 0;
+    flex-shrink: 0;
+}
+.rule.lime { background: linear-gradient(90deg, var(--lime), transparent 60%); }
+
+/* Label tag */
+.tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: var(--ss);
+    color: var(--lime);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid rgba(197,245,0,0.35);
+    padding: 0.2em 0.7em;
+    line-height: 1;
+}
+.tag.dim { color: var(--ink-dim); border-color: var(--border); }
+
+/* Slide number */
+.snum {
+    position: absolute;
+    top: clamp(1rem, 2.5vw, 1.8rem);
+    right: clamp(1rem, 2.5vw, 2rem);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: var(--ss);
+    color: var(--ink-dim);
+    letter-spacing: 0.2em;
+}
+
+/* ============================================================
+   SLIDE CONTENT WRAPPER
+   ============================================================ */
+.body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--pad);
+    overflow: hidden;
+    gap: var(--vgap);
+}
+
+/* slide header: tag + title */
+.sh {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.4rem, 0.8vh, 0.7rem);
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   COLS: two-column split layout
+   CRITICAL: min-width:0 on every child to prevent overflow
+   ============================================================ */
+.cols {
+    display: flex;
+    gap: var(--hgap);
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+.col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vgap);
+    min-width: 0;    /* prevent blowout */
+    overflow: hidden;
+    flex: 1;
+}
+.col.wide  { flex: 1.2; }
+.col.narrow { flex: 0.8; }
+
+/* ============================================================
+   BULLETS — flex-based (avoids nested-grid wrapping bugs)
+   ============================================================ */
+.bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 1vh, 0.9rem);
+    overflow: hidden;
+}
+.bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: var(--bs);
+    line-height: 1.5;
+    color: var(--ink-dim);
+}
+.bullets li::before {
+    content: "";
+    flex-shrink: 0;
+    width: 6px; height: 6px;
+    background: var(--lime);
+    margin-top: 0.52em;
+}
+
+/* ============================================================
+   GRID CARDS
+   ============================================================ */
+.cards {
+    display: grid;
+    gap: clamp(0.6rem, 1.5vw, 1.2rem);
+    overflow: hidden;
+}
+.cards.g2 { grid-template-columns: 1fr 1fr; }
+.cards.g3 { grid-template-columns: repeat(3, 1fr); }
+.cards.g23 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+
+.card {
+    background: var(--srf);
+    border: 1px solid var(--border);
+    padding: clamp(0.9rem, 1.8vw, 1.4rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;      /* prevent overflow */
+    overflow: hidden;
+}
+.card .ctag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: var(--ss);
+    color: var(--lime);
+    letter-spacing: 0.12em;
+    margin-bottom: 0.2rem;
+}
+.card h3 { font-size: var(--h3s); color: var(--ink); }
+.card p  { font-size: var(--ss); }
+
+/* ============================================================
+   KPI STRIP
+   ============================================================ */
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(0.7rem, 1.5vw, 1.2rem);
+    flex-shrink: 0;
+}
+.kpi {
+    background: var(--srf);
+    border: 1px solid var(--border);
+    padding: clamp(0.9rem, 1.8vw, 1.4rem);
+    min-width: 0;
+    overflow: hidden;
+    position: relative;
+}
+.kpi::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--lime);
+}
+.kpi .kl {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: var(--ss); color: var(--ink-dim);
+    text-transform: uppercase; letter-spacing: 0.15em;
+    margin-bottom: 0.4rem;
+}
+.kpi .kv {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.6rem, 4.5vw, 3.4rem);
+    line-height: 1;
+    color: var(--ink);
+}
+.kpi .ku { font-size: 0.42em; color: var(--ink-dim); font-weight: 700; }
+.kpi .kf { font-size: var(--ss); color: var(--ink-dim); margin-top: 0.4rem; font-family: 'IBM Plex Mono', monospace; }
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--bs);
+    overflow: hidden;
+}
+.tbl th, .tbl td {
+    padding: clamp(0.4rem,0.9vw,0.7rem) clamp(0.5rem,1.1vw,0.9rem);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+.tbl th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: var(--ss);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-dim);
+    font-weight: 400;
+    white-space: nowrap;
+}
+.tbl td.r { text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: var(--ss); }
+.tbl tr.hi td { background: rgba(197,245,0,0.06); color: var(--ink); }
+.tbl tr.hi td.r { color: var(--lime); }
+
+/* ============================================================
+   FIGURE FRAME
+   ============================================================ */
+.fig {
+    background: #0c0c0e;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(0.5rem, 1vw, 0.8rem);
+    gap: 0.4rem;
+    min-width: 0;
+    overflow: hidden;
+    flex: 1;
+}
+.fig img {
+    width: 100%;
+    max-height: min(60vh, 480px);
+    object-fit: contain;
+    flex-shrink: 1;
+}
+.fig .fc {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: var(--ss);
+    color: var(--ink-dim);
+    letter-spacing: 0.06em;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   BANNER
+   ============================================================ */
+.banner {
+    border: 1px solid rgba(197,245,0,0.3);
+    background: rgba(197,245,0,0.05);
+    padding: clamp(0.6rem, 1.2vw, 1rem) clamp(0.8rem, 1.8vw, 1.4rem);
+    font-size: var(--bs);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.banner::before {
+    content: "▸";
+    color: var(--lime);
+    font-size: 0.9em;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   CHECKLIST (conclusions)
+   ============================================================ */
+.checks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.7rem, 1.5vh, 1.2rem);
+}
+.checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: var(--bs);
+    line-height: 1.5;
+    color: var(--ink);
+}
+.checks li::before {
+    content: "";
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    border: 1px solid var(--border);
+    background: rgba(197,245,0,0.08);
+    margin-top: 0.22em;
+}
+
+/* ============================================================
+   NAV DOTS
+   ============================================================ */
+.nav {
+    position: fixed;
+    right: clamp(0.7rem,1.5vw,1.5rem);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 100;
+}
+.nav button {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: none; cursor: pointer;
+    padding: 0;
+    transition: background 0.2s, transform 0.2s;
+}
+.nav button.on {
+    background: var(--lime);
+    transform: scale(1.6);
+}
+
+
+/* ============================================================
+   ▌ SLIDE 1 — COVER
+   ============================================================ */
+#s1 { background: var(--bg); }
+
+.cover {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+.cover-l {
+    flex: 1.1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--pad);
+    gap: clamp(0.8rem, 2vh, 1.5rem);
+}
+
+.cover-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: var(--ss);
+    color: var(--lime);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.cover-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 7.5vw, 6.5rem);
+    text-transform: uppercase;
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+}
+.cover-title .lime { color: var(--lime); }
+
+.cover-sub {
+    font-size: var(--bs);
+    color: var(--ink-dim);
+    max-width: 40ch;
+    line-height: 1.5;
+}
+
+.cover-meta {
+    display: flex;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    border-top: 1px solid var(--border);
+    padding-top: clamp(0.8rem, 1.5vh, 1.2rem);
+    font-size: var(--ss);
+    color: var(--ink-dim);
+}
+.cover-meta span strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+    margin-top: 0.2rem;
+}
+
+/* Adidas stripe panel — right side */
+.cover-r {
+    flex: 0.9;
+    position: relative;
+    overflow: hidden;
+    background: #0c0c0c;
+}
+
+/* 3-stripe pattern */
+.cover-r::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(
+            -55deg,
+            transparent,
+            transparent 15%,
+            rgba(197,245,0,0.12) 15%,
+            rgba(197,245,0,0.12) 30%,
+            transparent 30%,
+            transparent 36%,
+            rgba(197,245,0,0.07) 36%,
+            rgba(197,245,0,0.07) 51%,
+            transparent 51%,
+            transparent 57%,
+            rgba(197,245,0,0.05) 57%,
+            rgba(197,245,0,0.05) 72%,
+            transparent 72%
+        );
+}
+.cover-r .cmark {
+    position: absolute;
+    bottom: var(--pad); left: clamp(1rem,3vw,2.5rem);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: var(--ss);
+    color: var(--ink-dim);
+    letter-spacing: 0.2em;
+}
+
+/* entry animation */
+@keyframes slideUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+}
+.cover-title { animation: slideUp 0.8s ease-out; }
+.cover-sub   { animation: slideUp 0.9s ease-out 0.1s both; }
+.cover-meta  { animation: slideUp 0.9s ease-out 0.2s both; }
+
+
+/* ============================================================
+   ▌ SLIDE 13 — THANKS
+   ============================================================ */
+.thanks {
+    display: flex;
+    height: 100%;
+}
+.thanks-l {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--pad);
+    gap: clamp(0.8rem, 2vh, 1.5rem);
+}
+.thanks-r {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #0c0c0c;
+}
+.thanks-r::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+        repeating-linear-gradient(
+            135deg,
+            transparent,
+            transparent 18%,
+            rgba(197,245,0,0.08) 18%,
+            rgba(197,245,0,0.08) 33%,
+            transparent 33%,
+            transparent 42%,
+            rgba(197,245,0,0.05) 42%,
+            rgba(197,245,0,0.05) 57%,
+            transparent 57%
+        );
+}
+.thanks-big {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(4rem, 12vw, 10rem);
+    text-transform: uppercase;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+}
+.thanks-big span { display: block; }
+.thanks-big span.lime { color: var(--lime); }
+.thanks-q {
+    font-size: var(--h2s);
+    color: var(--ink-dim);
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+}
+
+/* In-view reveal */
+.slide.in-view [data-a]   { animation: slideUp 0.6s ease-out both; }
+[data-a="1"]              { animation-delay: 0.05s; }
+[data-a="2"]              { animation-delay: 0.15s; }
+[data-a="3"]              { animation-delay: 0.25s; }
+[data-a="4"]              { animation-delay: 0.35s; }
+
+</style>
+</head>
+<body>
+
+<!-- ██████████████████████████████████████████
+     SLIDE 1 — PORTADA
+     ██████████████████████████████████████████ -->
+<section class="slide" id="s1">
+    <div class="cover">
+        <div class="cover-l">
+            <div class="cover-eyebrow">Minería de Datos · ADMI 2559</div>
+            <h1 class="cover-title">
+                Optimización<br>de <span class="lime">Preventa</span><br>Adidas<br>Colombia
+            </h1>
+            <p class="cover-sub">
+                100 productos nuevos · 5 retailers · horizonte 2026.<br>
+                Del histórico 2023-2025 a una propuesta accionable.
+            </p>
+            <div class="cover-meta">
+                <span>Equipo<strong>A. Sanabria · J. Forero</strong></span>
+                <span>Curso<strong>ADMI 2559</strong></span>
+                <span>Validación<strong>Temporal 2025</strong></span>
+            </div>
+        </div>
+        <div class="cover-r">
+            <div class="cmark">ADIDAS · CO · 2026</div>
+        </div>
+    </div>
+    <div class="snum">01 / 13</div>
+</section>
+
+<!-- ██████████████████████████████████████████
+     SLIDE 2 — CONTEXTO
+     ██████████████████████████████████████████ -->
+<section class="slide" id="s2">
+    <div class="body">
+        <div class="sh" data-a="1">
+            <span class="tag">Contexto</span>
+            <h1>Problema de <span class="acc">Negocio</span></h1>
+        </div>
+        <div class="rule lime" data-a="1"></div>
+        <p data-a="2" style="max-width:72ch;">
+            Adidas Colombia debe dimensionar la preventa 2026 de 100 SKUs nuevos sin historial propio,
+            distribuirlos en 5 retailers y cumplir metas de crecimiento por categoría.
+        </p>
+        <div class="cards g2" style="flex:1; overflow:hidden;" data-a="3">
+            <div class="card">
+                <span class="ctag">01 / Predicción</span>
+                <h3>Productos sin historial</h3>
+                <p>El catálogo 2026 no tiene ventas pasadas. El modelo construye analogías
+                por familia, categoría, tienda y precio.</p>
+            </div>
+            <div class="card">
+                <span class="ctag">02 / Distribución</span>
+                <h3>5 retailers, perfiles distintos</h3>
+                <p>STORE A1, D1, F1, M1 y P1 aportan entre 19% y 21% del volumen, con
+                markups entre 40% y 60%.</p>
+            </div>
+            <div class="card">
+                <span class="ctag">03 / Metas</span>
+                <h3>Crecimiento por categoría</h3>
+                <p>Sportswear +10%, Football +5%, Training +15%, Originals +10%, Running +8%
+                sobre real 2025.</p>
+            </div>
+            <div class="card">
+                <span class="ctag">04 / Riesgo</span>
+                <h3>Una sola decisión anual</h3>
+                <p>Sobre-pedir genera quiebre de caja. Sub-pedir, pérdida de venta.
+                La preventa exige precisión por artículo y tienda.</p>
+            </div>
+        </div>
+    </div>
+    <div class="snum">02 / 13</div>
+</section>
+
+<!-- ██████████████████████████████████████████
+     SLIDE 3 — KPIs
+     ██████████████████████████████████████████ -->
+<section class="slide" id="s3">
+    <div class="body">
+        <div class="sh" data-a="1">
+            <span class="tag">Resultado</span>
+            <h1>El plan 2026, <span class="acc">en cifras</span></h1>
+        </div>
+        <div class="rule lime" data-a="1"></div>
+        <div class="kpis" data-a="2">
+            <div class="kpi">
+                <div class="kl">Unidades 2026</div>
+                <div class="kv">1.20<span class="ku">MM</span></div>
+                <div class="kf">+11.7% vs. 2025</div>
+            </div>
+            <div class="kpi">
+                <div class="kl">Revenue estimado</div>
+                <div class="kv">$282<span class="ku">mil MM COP</span></div>
+                <div class="kf">precio mayorista</div>
+            </div>
+            <div class="kpi">
+                <div class="kl">Margen estimado</div>
+                <div class="kv">$93<span class="ku">mil MM COP</span></div>
+                <div class="kf">~33% s/ revenue</div>
+            </div>
+            <div class="kpi">
+                <div class="kl">Error del modelo</div>
+                <div class="kv">14.7<span class="ku">% WAPE</span></div>
+                <div class="kf">R² test = 0.673</div>
+            </div>
+        </div>
+        <div class="rule" data-a="3"></div>
+        <p data-a="3" style="max-width:75ch;">
+            La predicción se convierte en un plan operativo: <strong>unidades por producto · tienda · mes</strong>.
+            El modelo es replicable — cuando entren ventas reales 2026 basta re-entrenar.
+        </p>
+        <div class="banner" data-a="4">
+            Brecha cero contra las 5 metas de crecimiento por categoría.
+        </div>
+    </div>
+    <div class="snum">03 / 13</div>
+</section>
+
+<!-- ██████████████████████████████████████████
+     SLIDE 4 — DATOS
+     ██████████████████████████████████████████ -->
+<section class="slide" id="s4">
+    <div class="body">
+        <div class="sh" data-a="1">
+            <span class="tag">Datos</span>
+            <h1>Qué <span class="acc">teníamos</span> y cómo lo preparamos</h1>
+        </div>
+        <div class="rule lime" data-a="1"></div>
+        <div class="cards g23" style="flex:1; overflow:hidden;" data-a="2">
+            <div class="card">
+                <span class="ctag">2023 – 2025</span>
+                <h3>Sell-out histórico</h3>
+                <p>Ventas mensuales por SKU y tienda. Variables: stock, markup,
+                revenue, rotación.</p>
+            </div>
+            <div class="card">
+                <span class="ctag">100 SKUs</span>
+                <h3>Catálogo 2026</h3>
+                <p>Familia, división, categoría, precio sugerido. Sin historial
+                propio.</p>
+            </div>
+            <div class="card">
+                <span class="ctag">Unidad de análisis</span>
+                <h3>Anual · SKU · Tienda</h3>
+                <p>Reduce ruido mensual y se alinea con la decisión real de
+                preventa.</p>
+            </div>
+            <div class="card">
+                <span class="ctag">Variable objetivo</span>
+                <h3>units_sold anual</h3>
+                <p>Derivadas: margen, markup, rotación, rezagos por familia,
+                categoría y tienda.</p>
+            </div>
+            <div class="card">
+                <span class="ctag">Split temporal</span>
+                <h3>Train 2023-24 · Test 2025</h3>
+                <p>Evita fuga de información futura. Simula la predicción
+                real de 2026.</p>
+            </div>
+            <div class="card">
+                <span class="ctag">Productos nuevos</span>
+                <h3>Rezagos por proxy</h3>
+                <p>Rezagos de SKU → señales de familia, categoría y tienda.
+                El modelo sigue siendo aplicable.</p>
+            </div>
+        </div>
+    </div>
+    <div class="snum">04 / 13</div>
+</section>
+
+<!-- ██████████████████████████████████████████
+     SLIDE 5 — EDA MERCADO (figura 01)
+     ██████████████████████████████████████████ -->
+<section class="slide" id="s5">
+    <div class="body">
+        <div class="sh" data-a="1">
+            <span class="tag">EDA</span>
+            <h1>El mercado: <span class="acc">crecimiento sostenido</span> y estacionalidad</h1>
+        </div>
+        <div class="rule lime" data-a="1"></div>
+        <div class="cols" data-a="2">
+            <div class="col narrow">
+                <ul class="bullets">
+                    <li><strong>Crecimiento estable.</strong> 2023: 1.88M un. →
+                        2024: 2.09M (+11.4%) → 2025: 2.32M (+10.8%).</li>
+                    <li><strong>Estacionalidad marcada.</strong> Demanda concentrada
+                        hacia cierre de año. El plan 2026 respeta el perfil mensual
+                        histórico.</li>
+                    <li><strong>5 tiendas, pesos similares.</strong> Entre 19.3% y
+                        20.7% del volumen. STORE_F1 lidera revenue (markup ~60%).
+                        STORE_M1 destaca en eficiencia.</li>
+                    <li><strong>Stock decreciente.</strong> Inventario fin de
+                        temporada bajó de 77k a 49k. Hay margen para crecer sin
+                        riesgo de sobrestock.</li>
+                </ul>
+            </div>
+            <div class="col wide">
+                <div class="fig">
+                    <img src="outputs/figures/01_eda_core.png"
+                         alt="Ventas anuales, estacionalidad y volumen por tienda" />
+                    <span class="fc">FIG 01 · Ventas anuales · Estacionalidad · Mix por tienda</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="snum">05 / 13</div>
+</section>
+
+<!-- ██████████████████████████████████████████
+     SLIDE 6 — PCA & CLUSTERING (figura 04)
+     ██████████████████████████████████████████ -->
+<section class="slide" id="s6">
+    <div class="body">
+        <div class="sh" data-a="1">
+            <span class="tag">PCA · K-means</span>
+            <h1>¿A qué se parece el <span class="acc">catálogo 2026?</span></h1>
+        </div>
+        <div class="rule lime" data-a="1"></div>
+        <div class="cols" data-a="2">
+            <div class="col narrow">
+                <p>PCA y K-means como herramientas de diagnóstico: confirman que los
+                productos nuevos caen en regiones del espacio histórico.</p>
+                <ul class="bullets" style="margin-top:var(--vgap);">
+                    <li><strong>PC1 = 42.2%</strong> y <strong>PC2 = 18.2%</strong>
+                        de la varianza. Dos ejes capturan el 60% del comportamiento.</li>
+                    <li><strong>K-means</strong> agrupa por familia, división, categoría
+                        y precio — asigna un perfil de referencia a cada SKU nuevo.</li>
+                    <li><strong>Catálogo 2026</strong> se mapea sobre los mismos clusters
+                        del histórico. La analogía es estadísticamente defendible.</li>
+                    <li>Cada cluster aporta: <strong>rotación esperada, markup típico
+                        y mix de tienda</strong> como anclas para la predicción.</li>
+                </ul>
+            </div>
+            <div class="col wide">
+                <div class="fig">
+                    <img src="outputs/figures/04_clusters.png"
+                         alt="Selección de k y mapa PCA de clusters" />
+                    <span class="fc">FIG 02 · Selección de k · Mapa PCA de clusters</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="snum">06 / 13</div>
+</section>
+
+<!-- ██████████████████████████████████████████
+     SLIDE 7 — MODELADO (figura 02)
+     ██████████████████████████████████████████ -->
+<section class="slide" id="s7">
+    <div class="body">
+        <div class="sh" data-a="1">
+            <span class="tag">Modelado</span>
+            <h1>7 modelos comparados: <span class="acc">Ridge gana</span></h1>
+        </div>
+        <div class="rule lime" data-a="1"></div>
+        <div class="cols" data-a="2">
+            <div class="col wide">
+                <p style="margin-bottom:var(--vgap);">Con pocos años históricos y muchas
+                variables categóricas, regularizar supera a añadir flexibilidad.</p>
+                <table class="tbl">
+                    <thead>
+                        <tr><th>Modelo</th><th class="r">R² Test</th><th class="r">WAPE</th><th class="r">Rank</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="hi"><td><strong>Ridge</strong></td><td class="r">0.673</td><td class="r">14.7%</td><td class="r">1</td></tr>
+                        <tr><td>Lasso</td>              <td class="r">0.666</td><td class="r">14.9%</td><td class="r">2</td></tr>
+                        <tr><td>XGBoost</td>            <td class="r">0.584</td><td class="r">16.4%</td><td class="r">3</td></tr>
+                        <tr><td>Random Forest</td>      <td class="r">0.583</td><td class="r">16.4%</td><td class="r">4</td></tr>
+                        <tr><td>Árbol regresión</td>    <td class="r">0.572</td><td class="r">16.6%</td><td class="r">5</td></tr>
+                        <tr><td>Promedio familia</td>   <td class="r">0.540</td><td class="r">17.6%</td><td class="r">6</td></tr>
+                        <tr><td>Regresión lineal</td>   <td class="r">0.430</td><td class="r">19.7%</td><td class="r">7</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col">
+                <div class="fig">
+                    <img src="outputs/figures/02_model_metrics.png"
+                         alt="R² Test y WAPE por modelo" />
+                    <span class="fc">FIG 03 · R² Test y WAPE por modelo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="snum">07 / 13</div>
+</section>
+
+<!-- ██████████████████████████████████████████
+     SLIDE 8 — VALIDACIÓN (figura 03)
+     ██████████████████████████████████████████ -->
+<section class="slide" id="s8">
+    <div class="body">
+        <div class="sh" data-a="1">
+            <span class="tag">Validación</span>
+            <h1>Real vs. predicho <span class="acc">2025</span></h1>
+        </div>
+        <div class="rule lime" data-a="1"></div>
+        <div class="cols" data-a="2">
+            <div class="col narrow">
+                <p>Entrenamos con 2023-2024 y proyectamos 2025 como si fuera el futuro.
+                Error agregado aceptable para planeación de preventa.</p>
+                <ul class="bullets" style="margin-top:var(--vgap);">
+                    <li><strong>R² Test 0.673:</strong> el modelo explica dos tercios
+                        de la variación real anual.</li>
+                    <li><strong>WAPE 14.7%:</strong> ~15 unidades de error por cada
+                        100 reales vendidas.</li>
+                    <li><strong>MAE 385 · RMSE 497</strong> unidades a nivel
+                        SKU × tienda × año.</li>
+                    <li><strong>Sin sobreajuste:</strong> la regresión lineal pasa de
+                        R²train 0.84 a R²test 0.43 — confirma por qué Ridge gana.</li>
+                </ul>
+                <div class="banner" style="margin-top:var(--vgap);">
+                    R² mide precisión estadística · WAPE mide error en lenguaje de negocio.
+                </div>
+            </div>
+            <div class="col wide">
+                <div class="fig">
+                    <img src="outputs/figures/03_validation.png"
+                         alt="Real vs predicho 2025 y WAPE por categoría" />
+                    <span class="fc">FIG 04 · Real vs. predicho · WAPE por categoría</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="snum">08 / 13</div>
+</section>
+
+<!-- ██████████████████████████████████████████
+     SLIDE 9 — METAS POR CATEGORÍA
+     ██████████████████████████████████████████ -->
+<section class="slide" id="s9">
+    <div class="body">
+        <div class="sh" data-a="1">
+            <span class="tag">Optimización</span>
+            <h1>Cumpliendo las <span class="acc">metas</span> de crecimiento</h1>
+        </div>
+        <div class="rule lime" data-a="1"></div>
+        <p data-a="2" style="max-width:80ch;">
+            Las predicciones base se escalan con un factor por categoría para cerrar exactamente
+            la meta comercial. La lógica del modelo se preserva; las restricciones estratégicas se garantizan.
+        </p>
+        <table class="tbl" data-a="3" style="flex-shrink:0;">
+            <thead>
+                <tr>
+                    <th>Categoría</th>
+                    <th class="r">Real 2025</th>
+                    <th class="r">Meta 2026</th>
+                    <th class="r">Crecimiento</th>
+                    <th class="r">Factor ajuste</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Sportswear</td><td class="r">263 574</td><td class="r">289 931</td><td class="r">+10%</td><td class="r">0.589</td></tr>
+                <tr><td>Football</td>  <td class="r">236 761</td><td class="r">248 599</td><td class="r">+5%</td> <td class="r">0.837</td></tr>
+                <tr><td>Training</td>  <td class="r">185 844</td><td class="r">213 720</td><td class="r">+15%</td><td class="r">0.927</td></tr>
+                <tr><td>Originals</td> <td class="r">213 654</td><td class="r">235 019</td><td class="r">+10%</td><td class="r">0.783</td></tr>
+                <tr><td>Running</td>   <td class="r">200 572</td><td class="r">216 617</td><td class="r">+8%</td> <td class="r">0.681</td></tr>
+                <tr class="hi">
+                    <td><strong>Total</strong></td>
+                    <td class="r"><strong>1 100 405</strong></td>
+                    <td class="r"><strong>1 203 886</strong></td>
+                    <td class="r"><strong>+9.4%</strong></td>
+                    <td class="r"><strong>brecha 0</strong></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="banner" data-a="4">
+            Training lideró el mayor crecimiento relativo (+15%). En volumen absoluto, Sportswear suma más unidades.
+        </div>
+    </div>
+    <div class="snum">09 / 13</div>
+</section>
+
+<!-- ██████████████████████████████████████████
+     SLIDE 10 — DISTRIBUCIÓN TIENDA/MES (figura 05)
+     ██████████████████████████████████████████ -->
+<section class="slide" id="s10">
+    <div class="body">
+        <div class="sh" data-a="1">
+            <span class="tag">Plan 2026</span>
+            <h1>Distribución por <span class="acc">tienda</span> y por <span class="acc">mes</span></h1>
+        </div>
+        <div class="rule lime" data-a="1"></div>
+        <div class="cols" data-a="2">
+            <div class="col narrow">
+                <p>La asignación balancea las cinco tiendas según su peso histórico
+                y reproduce la estacionalidad observada. Ningún mes es plano.</p>
+                <table class="tbl" style="margin-top:var(--vgap);">
+                    <thead>
+                        <tr><th>Tienda</th><th class="r">Unidades</th><th class="r">Revenue (MM)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>STORE_A1</td><td class="r">240 772</td><td class="r">$56 440</td></tr>
+                        <tr><td>STORE_D1</td><td class="r">240 622</td><td class="r">$56 328</td></tr>
+                        <tr><td>STORE_F1</td><td class="r">240 344</td><td class="r">$56 282</td></tr>
+                        <tr><td>STORE_M1</td><td class="r">240 022</td><td class="r">$56 219</td></tr>
+                        <tr class="hi"><td>STORE_P1</td><td class="r">242 126</td><td class="r">$56 731</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col wide">
+                <div class="fig">
+                    <img src="outputs/figures/05_optimization.png"
+                         alt="Unidades por categoría, tienda y mes" />
+                    <span class="fc">FIG 05 · Unidades · Categoría × Tienda × Mes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="snum">10 / 13</div>
+</section>
+
+<!-- ██████████████████████████████████████████
+     SLIDE 11 — RECOMENDACIONES
+     ██████████████████████████████████████████ -->
+<section class="slide" id="s11">
+    <div class="body">
+        <div class="sh" data-a="1">
+            <span class="tag">Estrategia</span>
+            <h1>Recomendaciones <span class="acc">basadas en datos</span></h1>
+        </div>
+        <div class="rule lime" data-a="1"></div>
+        <div class="cards g2" style="flex:1; overflow:hidden;" data-a="2">
+            <div class="card">
+                <span class="ctag">Surtido</span>
+                <h3>Priorizar Training y Sportswear</h3>
+                <p>Mayor crecimiento relativo (+15% y +10%). Concentrar SKUs premium
+                y campañas de activación en estas dos categorías.</p>
+            </div>
+            <div class="card">
+                <span class="ctag">STORE_F1</span>
+                <h3>Tienda de mayor margen</h3>
+                <p>Markup ~60%. Asignar referencias de mayor valor unitario.
+                Pipeline de producto premium bien ajustado a este canal.</p>
+            </div>
+            <div class="card">
+                <span class="ctag">Estacionalidad</span>
+                <h3>Reforzar Q4</h3>
+                <p>El histórico concentra la demanda en octubre-diciembre.
+                La preventa debe asegurar inventario disponible antes de ese pico.</p>
+            </div>
+            <div class="card">
+                <span class="ctag">Mantenimiento del modelo</span>
+                <h3>Re-entrenamiento trimestral</h3>
+                <p>Cuando ingresen ventas reales 2026, actualizar el modelo.
+                El factor de ajuste por categoría puede revisarse mensualmente.</p>
+            </div>
+        </div>
+    </div>
+    <div class="snum">11 / 13</div>
+</section>
+
+<!-- ██████████████████████████████████████████
+     SLIDE 12 — CONCLUSIONES
+     ██████████████████████████████████████████ -->
+<section class="slide" id="s12">
+    <div class="body">
+        <div class="sh" data-a="1">
+            <span class="tag">Conclusiones</span>
+            <h1>Conclusiones <span class="acc">clave</span></h1>
+        </div>
+        <div class="rule lime" data-a="1"></div>
+        <ul class="checks" data-a="2">
+            <li>El histórico 2023-2025 permite estimar la demanda 2026 con
+                <strong>WAPE 14.7%</strong> y R² test 0.673.</li>
+            <li><strong>Ridge supera a Random Forest y XGBoost</strong>: con
+                datos limitados y muchas categóricas, regularizar gana a flexibilizar.</li>
+            <li>La propuesta cierra con <strong>brecha cero</strong> contra las 5 metas
+                de crecimiento por categoría.</li>
+            <li>Plan entregable: <strong>1.2M unidades · $282MM revenue · $93MM margen</strong>,
+                desglosado por SKU, tienda y mes.</li>
+            <li>El enfoque es replicable: re-entrenar con ventas reales 2026 y
+                volver a optimizar el portafolio.</li>
+        </ul>
+        <div class="banner" data-a="3">
+            Adidas Colombia puede transformar 3 años de sell-out en una decisión comercial accionable.
+        </div>
+    </div>
+    <div class="snum">12 / 13</div>
+</section>
+
+<!-- ██████████████████████████████████████████
+     SLIDE 13 — GRACIAS
+     ██████████████████████████████████████████ -->
+<section class="slide" id="s13">
+    <div class="thanks">
+        <div class="thanks-l">
+            <div class="thanks-big">
+                <span>Gracias.</span>
+                <span class="lime">¿Preguntas?</span>
+            </div>
+            <div class="rule" style="width:60%;"></div>
+            <div class="cover-meta" style="font-size:var(--ss); color:var(--ink-dim); display:flex; gap:2.5rem; border:none; padding:0;">
+                <span>Andrés Sanabria<strong style="display:block;color:var(--ink);margin-top:0.2rem;">Juan Forero</strong></span>
+                <span>ADMI 2559<strong style="display:block;color:var(--ink);margin-top:0.2rem;">Minería de Datos · 2026-1</strong></span>
+            </div>
+        </div>
+        <div class="thanks-r"></div>
+    </div>
+    <div class="snum">13 / 13</div>
+</section>
+
+<!-- ██████████████████████████████████████████
+     NAV + JS
+     ██████████████████████████████████████████ -->
+<nav class="nav" id="navDots"></nav>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const nav    = document.getElementById('navDots');
+
+/* Build dots */
+slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', `Slide ${i+1}`);
+    b.addEventListener('click', () => goTo(i));
+    nav.appendChild(b);
+});
+const dots = Array.from(nav.querySelectorAll('button'));
+
+/* Track current via IntersectionObserver (never read scrollY) */
+let current = 0;
+
+const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const idx = slides.indexOf(e.target);
+        if (idx === -1) return;
+        current = idx;
+        dots.forEach(d => d.classList.remove('on'));
+        dots[idx].classList.add('on');
+        e.target.classList.add('in-view');
+    });
+}, { threshold: 0.5 });
+
+slides.forEach(s => io.observe(s));
+
+function goTo(i) {
+    const next = Math.max(0, Math.min(slides.length - 1, i));
+    slides[next].scrollIntoView({ behavior: 'smooth' });
+}
+
+window.addEventListener('keydown', e => {
+    if ([' ', 'ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) {
+        e.preventDefault();
+        goTo(current + 1);
+    }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
+        e.preventDefault();
+        goTo(current - 1);
+    }
+    if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+    if (e.key === 'End')  { e.preventDefault(); goTo(slides.length - 1); }
+});
+</script>
+</body>
+</html>
